@@ -50,7 +50,7 @@ A fuel mileage and receipt tracker for one person, running on experimentos behin
 
 ## Things Kunchu must do by hand
 
-1. **Push the code to Gitea.** No Gitea credentials are stored on the server, so the push failed. In Gitea, create the repo **kunchu47/refuel** (private, empty, like ledger), then:
+1. **GitHub is done:** the code is at https://github.com/Variiish06/refuel (private, remote `github`). **Gitea (optional):** No Gitea credentials are stored on the server, so the push failed. In Gitea, create the repo **kunchu47/refuel** (private, empty, like ledger), then:
    `cd ~/refuel && git push -u origin main`
 2. **Turn on reminder notifications (optional).** `cp refuel.env.example refuel.env`, set `REFUEL_NTFY_TOKEN=` to the value of `NTFY_TOKEN_GENERAL` from the platform's env, then `docker compose up -d`. Without it, reminders still show in the app.
 3. **Add Refuel to the restic backups (recommended).** Refuel keeps its own nightly snapshots inside the volume, but off-box backups need the `refuel-data` volume mounted into the backup container in `~/platform/compose.backup.yml`, like the other apps. I didn't change that because it goes beyond registering the app.
