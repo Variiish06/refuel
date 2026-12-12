@@ -167,6 +167,7 @@
   </section>
 
   <p class="faint small about">Refuel · signed in through Portal · data in the refuel-data volume, backed up nightly.</p>
+  <p class="faint small about">Inspired by <a href="https://github.com/OnlyNandan/TrueTank" target="_blank" rel="noopener">TrueTank</a> by Nandan Reddy S. Mileage, receipt and Fuelio logic ported from it.</p>
 </div>
 
 {#if preview}
@@ -270,6 +271,11 @@
   }
   .small {
     font-size: 13px;
+  }
+  .about a {
+    color: var(--text-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .about {
     text-align: center;
