@@ -1,0 +1,168 @@
+/* ritual-ui tokens: copied verbatim from Ritual (web/src/app.css). Framework-agnostic.
+   Drop this file in, put the woff2 at /fonts/inter-var.woff2 (or change the url below), then set on <html>:
+     data-theme="dark|light"   data-accent="violet|emerald|sky|amber|rose|teal"   data-layout="landscape|portrait"
+   Dark is the default (no attribute = dark + violet). Pair with base.css for the primitives. */
+
+/* ───────────────────────── Fonts ───────────────────────── */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-var.woff2') format('woff2');
+}
+
+/* ───────────────────────── Tokens ───────────────────────── */
+:root {
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+  --t-slow: 400ms;
+
+  --sidebar-w: 232px;
+  --tabbar-h: 64px;
+  /* Body zoom (Portrait sets 1.12). Viewport units are scaled by zoom, so divide by it. */
+  --zoom: 1;
+  --content-max: 760px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+
+  color-scheme: dark;
+}
+
+:root,
+:root[data-theme='dark'] {
+  --bg: #0f0f10;
+  --bg-2: #131315;
+  --surface: #18181b;
+  --surface-2: #1f1f23;
+  --surface-3: #27272c;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #ededed;
+  --text-2: #a8a8b0;
+  --text-3: #85858d;
+  --overlay: rgba(6, 6, 8, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  --heat-0: rgba(255, 255, 255, 0.045);
+  --skeleton: rgba(255, 255, 255, 0.05);
+  --skeleton-shine: rgba(255, 255, 255, 0.08);
+  --on-accent: #0f0f10;
+  --glow-strength: 38%;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f7f7f5;
+  --bg-2: #f1f1ee;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --surface-3: #eaeae6;
+  --border: rgba(20, 20, 30, 0.08);
+  --border-strong: rgba(20, 20, 30, 0.14);
+  --text: #18181b;
+  --text-2: #55555c;
+  --text-3: #6b6b73;
+  --overlay: rgba(20, 20, 25, 0.28);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 30, 0.06);
+  --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 8px 24px -12px rgba(20, 20, 30, 0.12);
+  --shadow-lg: 0 24px 60px -20px rgba(20, 20, 30, 0.25);
+  --heat-0: rgba(20, 20, 30, 0.06);
+  --skeleton: rgba(20, 20, 30, 0.05);
+  --skeleton-shine: rgba(20, 20, 30, 0.09);
+  --on-accent: #ffffff;
+  --glow-strength: 0%;
+  color-scheme: light;
+}
+
+/* Accent presets: [data-accent] on <html>. Light variants are darker for AA contrast. */
+:root { --accent: #a394ff; --accent-2: #e08cff; }
+:root[data-accent='violet'] { --accent: #a394ff; --accent-2: #e08cff; }
+:root[data-accent='emerald'] { --accent: #4ade9b; --accent-2: #a3e635; }
+:root[data-accent='sky'] { --accent: #6cb8ff; --accent-2: #67e8f9; }
+:root[data-accent='amber'] { --accent: #f5b94f; --accent-2: #fb923c; }
+:root[data-accent='rose'] { --accent: #ff8fab; --accent-2: #fdba74; }
+:root[data-accent='teal'] { --accent: #4fd1c5; --accent-2: #60a5fa; }
+:root[data-theme='light'][data-accent='violet'], :root[data-theme='light']:not([data-accent]) { --accent: #6d5ae6; --accent-2: #b14fe0; }
+:root[data-theme='light'][data-accent='emerald'] { --accent: #047857; --accent-2: #65a30d; }
+:root[data-theme='light'][data-accent='sky'] { --accent: #1f6fd1; --accent-2: #0891b2; }
+:root[data-theme='light'][data-accent='amber'] { --accent: #b45309; --accent-2: #ea580c; }
+:root[data-theme='light'][data-accent='rose'] { --accent: #d02c5e; --accent-2: #ea7a2f; }
+:root[data-theme='light'][data-accent='teal'] { --accent: #0f766e; --accent-2: #2563eb; }
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+/* ───────────────────────── Named scales ─────────────────────────
+   Ritual writes these values inline; they're named here so new apps can use them.
+   The values are exactly the ones Ritual uses. */
+:root {
+  /* Spacing (px values used across Ritual) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Type scale */
+  --fs-micro: 11px;     /* kbd, tab-bar labels */
+  --fs-label: 12px;     /* uppercase field labels, chips, ring sublabel */
+  --fs-meta: 13px;      /* eyebrows, meta lines, small buttons */
+  --fs-ui: 14px;        /* buttons, nav items, body-secondary */
+  --fs-body: 15px;      /* body, list rows, card titles */
+  --fs-h2: 17px;
+  --fs-title: 20px;     /* dialog title field */
+  --fs-h1: 28px;
+  --fs-display: 34px;   /* ring centre number */
+
+  /* Z-index layers */
+  --z-sticky: 10;       /* sticky quick-add */
+  --z-sidebar: 20;
+  --z-bar: 30;          /* top bar, mobile tab bar */
+  --z-overlay: 60;      /* dialog backdrop */
+  --z-dialog: 61;
+  --z-toast: 100;
+  --z-skip: 300;        /* skip-to-content link */
+  --z-confetti: 9999;
+
+  /* Danger text (Ritual hard-codes this in .btn.danger; named here) */
+  --danger: #f87171;
+}
+:root[data-theme='light'] { --danger: #b91c1c; }
+
+/* ───────────────────────── Portrait (tall desktop) ─────────────────────────
+   Only at >= 900px: phones always use the mobile layout. Everything is ~12% larger
+   because the screen is viewed from further away; `zoom` scales type and tap
+   targets together, so components keep a single set of sizes. */
+@media (min-width: 900px) {
+  :root[data-layout='portrait'] {
+    --topbar-h: 60px;
+    --content-max: 1100px;
+    --zoom: 1.12;
+  }
+  :root[data-layout='portrait'] body {
+    zoom: var(--zoom);
+  }
+}

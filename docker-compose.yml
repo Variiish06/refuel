@@ -1,0 +1,39 @@
+# Refuel: one container, one process. Portal/Caddy run on the host network and proxy to
+# 127.0.0.1:8097, so Refuel shares the host network and listens on loopback only
+# (no published ports, nothing on the LAN/Tailscale interfaces). See PLATFORM_NOTES.md.
+name: refuel
+
+services:
+  refuel:
+    build: .
+    image: refuel:latest
+    container_name: refuel
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      REFUEL_LISTEN: 127.0.0.1:8097
+      TZ: Asia/Kolkata
+    env_file:
+      - path: refuel.env      # optional: REFUEL_NTFY_TOKEN (see refuel.env.example)
+        required: false
+    volumes:
+      - refuel-data:/data     # refuel.db (WAL), receipts/, backups/
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m         # OCR scratch images
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "refuel", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  refuel-data:
+    name: refuel-data

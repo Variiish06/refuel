@@ -1,0 +1,9 @@
+.tools/
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+refuel.env
+*.db
+*.db-wal
+*.db-shm
+/refuel

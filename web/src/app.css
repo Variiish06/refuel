@@ -1,0 +1,73 @@
+/* Refuel page shell (ritual-ui "Layout system"), phone first. */
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(20px + var(--safe-top)) 16px calc(var(--tabbar-h) + var(--safe-bottom) + 32px);
+}
+main > .page {
+  flex: 1 0 auto;
+}
+@media (min-width: 600px) {
+  main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+@media (min-width: 900px) {
+  main {
+    padding: 48px 40px 64px;
+    margin-left: calc(var(--sidebar-w) + max(0px, (100vw - var(--sidebar-w) - var(--content-max)) / 2));
+    margin-right: 0;
+  }
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: page-in 320ms var(--ease-out);
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.page-head .eyebrow {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-3);
+}
+.page-head h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.lbl {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+.muted {
+  color: var(--text-2);
+}
+.faint {
+  color: var(--text-3);
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input,
+select,
+textarea {
+  font-size: 16px; /* iOS: anything smaller zooms the page on focus */
+}
