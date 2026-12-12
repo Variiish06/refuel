@@ -307,10 +307,10 @@
   const fieldErr = (f: string) => (errField === f ? errMsg : '');
 </script>
 
-{#snippet flag(k: Key)}
+{#snippet flag(k: Key, compact = false)}
   {#if pending[k]}
-    <button type="button" class="confirm" class:weak={pending[k] !== 'high'} onclick={() => edited(k)} aria-label="Looks right">
-      <Check size={14} strokeWidth={2.6} />{pending[k] === 'high' ? 'OK' : 'Check'}
+    <button type="button" class="confirm" class:weak={pending[k] !== 'high'} class:compact onclick={() => edited(k)} aria-label="Looks right">
+      <Check size={14} strokeWidth={2.6} />{compact ? '' : pending[k] === 'high' ? 'OK' : 'Check'}
     </button>
   {/if}
 {/snippet}
@@ -378,15 +378,15 @@
     <section class="card block">
       <div class="grid3 money">
         <div class="field" class:pend={pending.volume} class:weak={pending.volume && pending.volume !== 'high'}>
-          <div class="lrow"><label class="lbl" for="f-vol">Litres</label>{@render flag('volume')}</div>
+          <div class="lrow"><label class="lbl" for="f-vol">Litres</label>{@render flag('volume', true)}</div>
           <input id="f-vol" class="input big" inputmode="decimal" enterkeyhint="next" bind:value={volume} oninput={() => edited('volume')} placeholder={derivedVolume?.toString() ?? '0.00'} />
         </div>
         <div class="field" class:pend={pending.price} class:weak={pending.price && pending.price !== 'high'}>
-          <div class="lrow"><label class="lbl" for="f-rate">₹ / L</label>{@render flag('price')}</div>
+          <div class="lrow"><label class="lbl" for="f-rate">₹ / L</label>{@render flag('price', true)}</div>
           <input id="f-rate" class="input big" inputmode="decimal" enterkeyhint="next" bind:value={price} oninput={() => edited('price')} placeholder={derivedPrice?.toString() ?? '0.00'} />
         </div>
         <div class="field" class:pend={pending.total} class:weak={pending.total && pending.total !== 'high'}>
-          <div class="lrow"><label class="lbl" for="f-total">Total ₹</label>{@render flag('total')}</div>
+          <div class="lrow"><label class="lbl" for="f-total">Total ₹</label>{@render flag('total', true)}</div>
           <input id="f-total" class="input big" inputmode="decimal" enterkeyhint="next" bind:value={total} oninput={() => edited('total')} placeholder={derivedTotal?.toString() ?? '0'} />
         </div>
       </div>
@@ -649,6 +649,12 @@
     content: '';
     position: absolute;
     inset: -9px -4px;
+  }
+  .confirm.compact {
+    width: 24px;
+    min-height: 24px;
+    padding: 0;
+    justify-content: center;
   }
   .confirm.weak {
     background: var(--accent-2);

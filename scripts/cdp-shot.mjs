@@ -1,4 +1,5 @@
 // Drive headless Chromium over the DevTools protocol (no deps) to screenshot interactive states.
+// UPLOAD=/abs/file.png sets the page's photo input (Refuel's receipt flow).
 // Usage: node scripts/cdp-shot.mjs <url> <out.png> <width> <height> "<js to run before shot>" [waitMs] ["<js after that>"]
 // The second script runs in a fresh context, so the first may reload (e.g. to apply a layout).
 import { spawn } from 'node:child_process';
@@ -39,6 +40,12 @@ if (js2) {
   await sleep(1500);
   const r = await send('Runtime.evaluate', { expression: `(async () => { ${js2} })()`, awaitPromise: true });
   if (r.result?.exceptionDetails) console.error(JSON.stringify(r.result.exceptionDetails));
+}
+if (process.env.UPLOAD) {
+  // Put a real file into the first non-camera <input type=file> and fire change.
+  const doc = await send('DOM.getDocument', {});
+  const q = await send('DOM.querySelector', { nodeId: doc.result.root.nodeId, selector: 'input[type=file]:not([capture])' });
+  await send('DOM.setFileInputFiles', { nodeId: q.result.nodeId, files: [process.env.UPLOAD] });
 }
 await sleep(+wait);
 const shot = await send('Page.captureScreenshot', { format: 'png' });

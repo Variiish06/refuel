@@ -37,3 +37,17 @@ Choices made during the unattended build, one line each: the decision, then why.
 - **The hero gauge maps the last tank to −20 % … +20 % of usual.** Copy never shames: a drop is "worth keeping an eye on", with what to check.
 - **Theme:** the device's own choice (localStorage) wins. A new device adopts the one saved on the server.
 - **Dev seed:** `scripts/dev-seed.py` filled a scratch database (outside the repo and the volume) with 15 fill-ups over 4 bunks, including partials, a mixed-bunk partial, a low-density reading and a drop. I checked Home, History and the charts by screenshot in dark and light, then deleted the script as the spec asks. The production volume never saw it.
+
+## Phase 4: receipts and OCR
+- **One parser for both paths:** OCR gives lines with boxes (from tesseract TSV); pasted text becomes one synthetic line per row. Both go through `receipt.Parse`, which starts with TrueTank's spatial `ReconstructRows`.
+- **Tesseract TSV output instead of plain text:** it gives word boxes (so split columns are re-joined by the ported row grouping) and a mean word confidence, stored in the upload response.
+- **Preprocessing in pure Go:** JPEG's Y plane as grayscale, bilinear scaling of the long side to 2400 px, then thresholding against a coarse blurred background estimate (a 40-cell grid). Global Otsu fails on phone photos with shadows, and an integral image would cost ~30 MB.
+- **OCR concurrency 1** (a semaphore) with a 45 s tesseract timeout. tesseract gets PNG on stdin, so no temp files are needed (/tmp is a 64 MB tmpfs anyway).
+- **The photo is always kept**, even if OCR fails, so it can still be attached. Stored at ≤1600 px. It's re-encoded if larger, if not JPEG, or if it carries EXIF, which strips GPS. Thumbnail: 480 px, q74.
+- **Field confidence:** all three agreeing gives *high* for each. Otherwise read fields are *medium*, and a derived or corrected field is *low* with a note ("Not on the receipt; worked out from the other two" / "Read as 9650; corrected…"). Brand, grade, density and date are *medium* when found. The date is *low* if it's more than a day ahead or more than a year old, or has no time (noon is assumed).
+- **The solver follows TrueTank's order** (rate, then volume, then total) when one misread digit could explain the mismatch. When nothing explains it, the total is flagged with V × R suggested and the receipt's own value kept.
+- **OCR clean-up before parsing:** `O/o/I/l/S` become digits inside mostly-digit tokens; `₹`, `Rs.` and `INR` are dropped; stray `| ' ;` edge marks are trimmed; dates and times are removed before number search so `28/11/2026` can't become a total.
+- **Density range 650–900** (spec), not TrueTank's 920.
+- **The bunk is suggested from the brand** (the most recently used bunk of that brand) and flagged for confirmation. "New bunk" pre-fills the receipt's header and brand.
+- **Fixture:** `testdata/receipt-iocl.png` is rendered from `receipt-iocl.html` (tilted paper, gradient light, slight blur). Tesseract in the image reads all 8 fields in ~0.6 s; `scripts/ocr-check.sh` re-runs it against the live container. `scripts/cdp-shot.mjs` takes `UPLOAD=` to drive the real photo input in headless Chromium.
+- **`.dockerignore`** keeps `.tools` (545 MB of Go caches) and `node_modules` out of the build context.

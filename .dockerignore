@@ -1,0 +1,8 @@
+.git
+.tools
+web/node_modules
+web/dist
+scripts
+*.md
+refuel.env
+testdata/*.png
