@@ -71,3 +71,148 @@ select,
 textarea {
   font-size: 16px; /* iOS: anything smaller zooms the page on focus */
 }
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.skip:focus {
+  top: calc(12px + var(--safe-top));
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field .hint {
+  font-size: 12.5px;
+  color: var(--text-3);
+  line-height: 1.35;
+}
+.field .hint.warn {
+  color: var(--accent);
+}
+.field .err {
+  font-size: 12.5px;
+  color: var(--danger);
+}
+.input.big {
+  min-height: 52px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrap .input {
+  width: 100%;
+}
+.input-wrap .unit {
+  position: absolute;
+  right: 14px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.input-wrap .input.has-unit {
+  padding-right: 48px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+textarea.input {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.45;
+}
+select.input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+
+/* Segmented control (ritual-ui spec) */
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.seg button {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text-2);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.seg button[aria-checked='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border);
+}
+:root[data-theme='light'] .seg button[aria-checked='true'] {
+  background: var(--surface);
+}
+
+/* Stat tiles */
+.stat .k {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+.stat .v {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.stat .v small {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-3);
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.stat .s {
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+ul,
+ol {
+  padding: 0;
+  margin: 0;
+}

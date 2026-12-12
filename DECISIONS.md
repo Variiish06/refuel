@@ -13,3 +13,17 @@ Choices made during the unattended build, one line each: the decision, then why.
 - **Container hardening:** read-only root filesystem, `/tmp` as a 64 MB tmpfs for OCR scratch files, `cap_drop: ALL`, `no-new-privileges`, uid 1000. `GOMEMLIMIT=96MiB`, `GOGC=50`. `OMP_THREAD_LIMIT=1` keeps tesseract to one thread (less RAM, steadier on a busy box).
 - **Unit tests run inside `docker build`** (`go vet && go test`), so a broken mileage engine can't ship.
 - **Gitea:** the remote is set to `kunchu47/refuel` like Ledger's, but there are no stored credentials, so creating the repo and pushing are manual (SUMMARY.md).
+
+## Phase 2: core log and mileage
+- **Derived numbers are never stored.** `internal/mileage.Compute` runs over a vehicle's whole live history on every read (a few hundred rows takes microseconds). Editing or deleting an old fill-up can never leave stale km/L behind.
+- **Baseline per tank** uses only the tanks completed *before* it, so a tank is never compared against itself. The Home baseline (`mileage.Baseline`) uses everything so far.
+- **Vehicle baseline fallback:** the mode's configured km/L, else the configured mixed value, else none.
+- **Unknown-bunk partials block bunk credit** (TrueTank: `partial.stationId == null` counts as mixed).
+- **Density alert uses the fill's grade when it says diesel/CNG**, otherwise the vehicle's fuel type, so a petrol car's "XP95" is still checked against the petrol range.
+- **Two of litres / rate / total are enough** to save: the server derives the third. Validation errors return `{error, field}` and the form highlights that field.
+- **Datetime input is IST wall-clock** (`2026-11-20T18:30`); the server stores UTC RFC 3339 and groups by IST day and month.
+- **Soft delete everywhere** (`deleted_at`). Delete shows an 8 s Undo toast rather than a confirm dialog (ritual-ui), and deleted items stay in Trash for 30 days.
+- **Deleting a vehicle hides it, not its fill-ups**, which come back with it on restore. If the primary vehicle is deleted, the oldest remaining one becomes primary.
+- **OCR-filled fields must be confirmed:** each gets an "OK" pill (solid when high confidence, dashed with "Check" when weak). Editing a field confirms it too, and "All correct" confirms them all. Save reads "Confirm N fields" until none are left.
+- **The draft lives in sessionStorage**, so a failed save, an accidental reload or an iOS tab eviction doesn't lose typed values. Network failures show a toast with **Retry**.
+- **History is grouped by month in date order**, while the engine works in odometer order. Rows say "start" or "restart" for chain starts and "added to next" for partials, so a missing km/L is never a mystery.

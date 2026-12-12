@@ -187,7 +187,9 @@
     transition: transform var(--t-fast) var(--ease-spring);
   }
   .tab.plus.active .plus-btn {
-    transform: rotate(45deg);
+    box-shadow:
+      0 0 0 5px var(--bg),
+      0 0 0 7px var(--accent-line);
   }
   .tab:focus-visible {
     box-shadow: none;

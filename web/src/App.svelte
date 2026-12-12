@@ -7,12 +7,28 @@
   import Garage from './routes/Garage.svelte';
   import Settings from './routes/Settings.svelte';
   import { router } from './lib/router.svelte';
+  import { app, applyTheme, type Theme } from './lib/app.svelte';
+  import { api } from './lib/api';
+
+  // Theme lives on the server too, so a new device picks it up.
+  api
+    .get<{ theme: Theme }>('/settings')
+    .then((s) => {
+      if (s.theme && s.theme !== app.theme) {
+        app.theme = s.theme;
+        applyTheme(s.theme);
+      }
+    })
+    .catch(() => {});
+  app.loadVehicles().catch(() => {});
+
+  const routeKey = $derived(router.path + (router.path === '/add' ? router.search : ''));
 </script>
 
 <a class="skip" href="#main">Skip to content</a>
 <Nav />
 <main id="main" tabindex="-1">
-  {#key router.path}
+  {#key routeKey}
     {#if router.path === '/history'}
       <History />
     {:else if router.path === '/add'}
