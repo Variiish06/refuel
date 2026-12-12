@@ -174,7 +174,7 @@
         <div><dt>Rate</dt><dd>{inr(f.price_per_l, true)}</dd></div>
         <div><dt>Total</dt><dd>{inr(f.total_cost, true)}</dd></div>
         <div><dt>Odometer</dt><dd>{km(f.odometer_km)} km</dd></div>
-        <div><dt>Bunk</dt><dd>{f.station_name ?? '—'}{f.station_brand && brandShort(f.station_brand) ? ` · ${brandShort(f.station_brand)}` : ''}</dd></div>
+        <div><dt>Bunk</dt><dd>{f.station_name ?? '—'}{f.station_brand && brandShort(f.station_brand) && !(f.station_name ?? '').toUpperCase().includes(brandShort(f.station_brand).toUpperCase()) ? ` · ${brandShort(f.station_brand)}` : ''}</dd></div>
         <div><dt>Time</dt><dd>{timeShort(f.filled_at)}</dd></div>
         <div><dt>Fill</dt><dd>{f.fill_type === 'full' ? 'Full tank' : 'Partial'}{f.missed_previous ? ' · after a missed fill' : ''}</dd></div>
         <div><dt>Driving</dt><dd style="text-transform:capitalize">{f.driving_mode}</dd></div>

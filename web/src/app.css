@@ -212,7 +212,9 @@ select.input {
   font-variant-numeric: tabular-nums;
 }
 ul,
-ol {
+ol,
+dd,
+dl {
   padding: 0;
   margin: 0;
 }

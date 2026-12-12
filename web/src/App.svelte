@@ -14,7 +14,8 @@
   api
     .get<{ theme: Theme }>('/settings')
     .then((s) => {
-      if (s.theme && s.theme !== app.theme) {
+      // A device that has its own choice keeps it; a new device adopts the saved one.
+      if (!localStorage.getItem('refuel-theme') && s.theme && s.theme !== app.theme) {
         app.theme = s.theme;
         applyTheme(s.theme);
       }

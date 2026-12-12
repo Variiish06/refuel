@@ -2,8 +2,11 @@ package server
 
 import "github.com/go-chi/chi/v5"
 
-// extraRoutes: stats, receipts, import/export (added in later phases).
-func (s *Server) extraRoutes(r chi.Router) {}
+func (s *Server) extraRoutes(r chi.Router) {
+	r.Get("/stats/summary", s.statsSummary)
+	r.Get("/stats/series", s.statsSeries)
+	r.Get("/stats/bunks", s.statsBunks)
+}
 
 func (s *Server) receiptExists(id string) bool {
 	var one int

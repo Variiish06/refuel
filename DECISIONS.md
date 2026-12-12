@@ -27,3 +27,13 @@ Choices made during the unattended build, one line each: the decision, then why.
 - **OCR-filled fields must be confirmed:** each gets an "OK" pill (solid when high confidence, dashed with "Check" when weak). Editing a field confirms it too, and "All correct" confirms them all. Save reads "Confirm N fields" until none are left.
 - **The draft lives in sessionStorage**, so a failed save, an accidental reload or an iOS tab eviction doesn't lose typed values. Network failures show a toast with **Retry**.
 - **History is grouped by month in date order**, while the engine works in odometer order. Rows say "start" or "restart" for chain starts and "added to next" for partials, so a missing km/L is never a mystery.
+
+## Phase 3: dashboard
+- **"Avg of last 5" is distance-weighted** (Σkm / Σlitres over the last 5 computed tanks), not a mean of five ratios, so a short tank can't skew it. Cost/km uses the same 5 tanks.
+- **Home baseline is the mixed-mode one** (`mileage.Baseline(..., "mixed")`), which falls back to all modes and then to the configured value, as each tank's baseline does.
+- **Bunk ranking:** bunks with credited tanks come first, by distance-weighted km/L of the tank *after* filling there (rule 7), then the rest by number of fills. The delta is against the current overall baseline. Bunks without a full-to-full tank say "needs a full-to-full tank" instead of showing a fake number.
+- **Alerts on Home** cover the last 60 days (drops and density); tapping one opens that fill-up.
+- **Charts are hand-drawn SVG** (LineChart, BarChart; no uPlot, about 3 KB): a km/L line with the per-tank baseline dashed and drops as accent-2 dots, monthly spend bars with service/other expenses stacked on top, and ₹/L as a step line. Tap or hover for a tooltip.
+- **The hero gauge maps the last tank to −20 % … +20 % of usual.** Copy never shames: a drop is "worth keeping an eye on", with what to check.
+- **Theme:** the device's own choice (localStorage) wins. A new device adopts the one saved on the server.
+- **Dev seed:** `scripts/dev-seed.py` filled a scratch database (outside the repo and the volume) with 15 fill-ups over 4 bunks, including partials, a mixed-bunk partial, a low-density reading and a drop. I checked Home, History and the charts by screenshot in dark and light, then deleted the script as the spec asks. The production volume never saw it.
