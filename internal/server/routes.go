@@ -11,6 +11,11 @@ func (s *Server) extraRoutes(r chi.Router) {
 	r.Post("/receipts/parse-text", s.parseText)
 	r.Get("/receipts/{id}/image", s.receiptImage(false))
 	r.Get("/receipts/{id}/thumb", s.receiptImage(true))
+
+	r.Get("/reminders", s.listReminders)
+	r.Post("/import/fuelio", s.importFuelio)
+	r.Get("/export/fuelio", s.exportFuelio)
+	r.Get("/export/json", s.exportJSON)
 }
 
 func (s *Server) receiptExists(id string) bool {

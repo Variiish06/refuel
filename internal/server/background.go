@@ -111,6 +111,3 @@ func (s *Server) purgeTrash() (int64, error) {
 	// Receipts of purged rows are now unattached and old: purgeReceipts removes them.
 	return total, tx.Commit()
 }
-
-// notifyReminders is filled in Phase 6.
-func (s *Server) notifyReminders(ctx context.Context) {}

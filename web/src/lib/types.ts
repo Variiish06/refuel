@@ -127,3 +127,34 @@ export const BRANDS: { value: Brand; label: string }[] = [
 
 export const brandShort = (b?: string) =>
   ({ IOCL: 'IOCL', BPCL: 'BPCL', HPCL: 'HPCL', SHELL: 'Shell', JIO_BP: 'Jio-bp', NAYARA: 'Nayara', OTHER: '' })[b ?? 'OTHER'] ?? '';
+
+export interface Reminder {
+  expense_id: string;
+  vehicle_id: string;
+  category: ExpenseCategory;
+  title: string;
+  due_date: string | null;
+  due_km: number | null;
+  days_left: number | null;
+  km_left: number | null;
+  overdue: boolean;
+}
+
+export interface TrashItem {
+  type: 'vehicles' | 'fillups' | 'expenses' | 'stations';
+  id: string;
+  title: string;
+  detail: string;
+  deleted_at: string;
+  amount?: number;
+}
+
+export const expenseCats: { value: ExpenseCategory; label: string }[] = [
+  { value: 'service', label: 'Service' },
+  { value: 'tyres', label: 'Tyres' },
+  { value: 'insurance', label: 'Insurance' },
+  { value: 'puc', label: 'PUC' },
+  { value: 'fastag', label: 'FASTag' },
+  { value: 'repairs', label: 'Repairs' },
+  { value: 'other', label: 'Other' },
+];
