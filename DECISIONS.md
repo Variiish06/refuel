@@ -51,3 +51,13 @@ Choices made during the unattended build, one line each: the decision, then why.
 - **The bunk is suggested from the brand** (the most recently used bunk of that brand) and flagged for confirmation. "New bunk" pre-fills the receipt's header and brand.
 - **Fixture:** `testdata/receipt-iocl.png` is rendered from `receipt-iocl.html` (tilted paper, gradient light, slight blur). Tesseract in the image reads all 8 fields in ~0.6 s; `scripts/ocr-check.sh` re-runs it against the live container. `scripts/cdp-shot.mjs` takes `UPLOAD=` to drive the real photo input in headless Chromium.
 - **`.dockerignore`** keeps `.tools` (545 MB of Go caches) and `node_modules` out of the build context.
+
+## Phase 5: iPhone polish
+- **Status bar:** `black-translucent` in dark (content runs under the status bar, padded by `safe-area-inset-top`), `default` in light, set before first paint. Translucent bars always draw white text, which can't be read on the light theme. iOS reads this meta only at launch, so switching theme takes effect on the next open.
+- **Keyboard:** while an input has focus on a phone, `html.kb-open` hides the fixed tab bar (iOS would float it above the keyboard) and the Save bar drops to the bottom edge.
+- **Inputs are 16 px** (iOS zooms the page on focus below that). Numbers use `inputmode="decimal"` (odometer included, so decimals and commas both work) and `enterkeyhint`. Commas, spaces and ₹ are stripped by `parseNum`.
+- **Back from the Home Screen app:** there's no browser chrome, so Edit has a Cancel button (`history.back()` returns to the open History sheet).
+- **Fresh data on return:** coming back to the app after 2+ minutes re-mounts the current page, which reloads its data. Add is excluded, and its draft is in sessionStorage anyway.
+- **Receipt buttons** are three equal icon tiles (Take photo · Choose photo · Paste text) so they fit 360 px. "Take photo" uses `capture="environment"`, which opens the rear camera directly.
+- **Checked at 360 / 390 / 1440 px:** no horizontal overflow, in dark and light. JS bundle is 52 KB gzipped (ritual-ui budget: 150 KB).
+- `touch-action: manipulation` (no double-tap-zoom delay), no tap highlight, no long-press callout on nav and buttons.

@@ -218,3 +218,22 @@ dl {
   padding: 0;
   margin: 0;
 }
+
+html {
+  touch-action: manipulation; /* no double-tap zoom delay */
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+nav a,
+button {
+  -webkit-touch-callout: none;
+}
+/* Phone keyboard open: the fixed tab bar would ride up on top of the keyboard. */
+@media (max-width: 899px) {
+  :root.kb-open .tabbar-host {
+    display: none;
+  }
+  :root.kb-open main {
+    padding-bottom: 24px;
+  }
+}

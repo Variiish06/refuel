@@ -23,7 +23,23 @@
     .catch(() => {});
   app.loadVehicles().catch(() => {});
 
-  const routeKey = $derived(router.path + (router.path === '/add' ? router.search : ''));
+  // Coming back to the Home Screen app after a while: reload the page's data (not Add,
+  // which keeps its draft anyway).
+  let tick = $state(0);
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 120_000 && router.path !== '/add') tick++;
+  });
+  // Keyboard open on a phone: hide the tab bar (see app.css .kb-open).
+  const typing = (el: EventTarget | null) =>
+    el instanceof HTMLElement && (el.matches('input:not([type=checkbox]):not([type=file]), textarea, select') || el.isContentEditable);
+  document.addEventListener('focusin', (e) => typing(e.target) && document.documentElement.classList.add('kb-open'));
+  document.addEventListener('focusout', () =>
+    setTimeout(() => !typing(document.activeElement) && document.documentElement.classList.remove('kb-open'), 50),
+  );
+
+  const routeKey = $derived(router.path + (router.path === '/add' ? router.search : '') + ':' + tick);
 </script>
 
 <a class="skip" href="#main">Skip to content</a>

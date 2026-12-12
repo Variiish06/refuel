@@ -40,7 +40,7 @@
   </nav>
 </aside>
 
-<nav class="tabbar" aria-label="Main navigation">
+<nav class="tabbar tabbar-host" aria-label="Main navigation">
   {#each items as it (it.href)}
     {#if it.primary}
       <a href={it.href} onclick={go(it.href)} class="tab plus" class:active={active(it.href)} aria-label="Add fill-up" aria-current={active(it.href) ? 'page' : undefined}>

@@ -321,7 +321,9 @@
       <div class="eyebrow">{app.vehicles.find((x) => x.id === vehicleId)?.name ?? 'Refuel'}</div>
       <h1>{editId ? 'Edit fill-up' : 'New fill-up'}</h1>
     </div>
-    {#if !editId && app.vehicles.length > 1}
+    {#if editId}
+      <button class="btn ghost" onclick={() => history.back()}>Cancel</button>
+    {:else if app.vehicles.length > 1}
       <select class="input vsel" aria-label="Vehicle" value={vehicleId} onchange={(e) => ((vehicleId = e.currentTarget.value), app.selectVehicle(vehicleId), loadContext())}>
         {#each app.vehicles as x (x.id)}<option value={x.id}>{x.name}</option>{/each}
       </select>
@@ -359,9 +361,9 @@
         {/if}
         {#if readError}<p class="r-err">{readError}</p>{/if}
         <div class="r-actions">
-          <button type="button" class="btn" onclick={() => cameraInput?.click()} disabled={reading}><Camera size={17} /> Take photo</button>
-          <button type="button" class="btn" onclick={() => fileInput?.click()} disabled={reading}><ImageIcon size={17} /> Choose</button>
-          <button type="button" class="btn ghost" onclick={() => (pasteOpen = !pasteOpen)} aria-expanded={pasteOpen} disabled={reading}><ClipboardType size={17} /> Paste</button>
+          <button type="button" class="btn act" onclick={() => cameraInput?.click()} disabled={reading}><Camera size={20} /><span>Take photo</span></button>
+          <button type="button" class="btn act" onclick={() => fileInput?.click()} disabled={reading}><ImageIcon size={20} /><span>Choose photo</span></button>
+          <button type="button" class="btn act" class:on={pasteOpen} onclick={() => (pasteOpen = !pasteOpen)} aria-expanded={pasteOpen} disabled={reading}><ClipboardType size={20} /><span>Paste text</span></button>
         </div>
         <input bind:this={cameraInput} type="file" accept="image/*" capture="environment" hidden onchange={onPhoto} />
         <input bind:this={fileInput} type="file" accept="image/*" hidden onchange={onPhoto} />
@@ -589,12 +591,24 @@
   }
   .r-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-  .r-actions .btn {
-    gap: 7px;
-    padding: 0 12px;
+  .act {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 68px;
+    padding: 8px 4px;
+    font-size: 12.5px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .act :global(svg) {
+    color: var(--accent);
+  }
+  .act.on {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
   }
   .paste {
     display: flex;
@@ -754,6 +768,9 @@
   }
   .check strong {
     font-weight: 550;
+  }
+  :global(:root.kb-open) .savebar {
+    bottom: 10px;
   }
   .savebar {
     position: sticky;

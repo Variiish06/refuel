@@ -24,7 +24,11 @@
           if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           var r = document.documentElement;
           r.dataset.theme = t;
-          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f7f5');
+          if (t === 'light') {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f7f5');
+            // Home Screen app: translucent bars always draw white text, unreadable on light.
+            document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute('content', 'default');
+          }
         } catch (e) {}
       })();
     </script>

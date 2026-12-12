@@ -174,7 +174,7 @@
       </div>
       {#if gauge != null}
         {@const tip = arc(gauge)}
-        <svg class="gauge" viewBox="0 0 120 66" role="img" aria-label="Last tank vs usual: {pct(s.last_delta_pct)}">
+        <svg class="gauge" viewBox="0 0 120 76" role="img" aria-label="Last tank vs usual: {pct(s.last_delta_pct)}">
           <defs>
             <linearGradient id="gg" x1="0" x2="1">
               <stop offset="0" stop-color="var(--accent-2)" />
@@ -185,8 +185,8 @@
           <path d="M12,58 A48,48 0 0 1 {tip.x},{tip.y}" class="g-fill" stroke="url(#gg)" />
           <line x1="60" y1="6" x2="60" y2="14" class="g-mid" />
           <circle cx={tip.x} cy={tip.y} r="4.5" class="g-tip" />
-          <text x="12" y="66" class="g-l">−20%</text>
-          <text x="108" y="66" class="g-l" text-anchor="end">+20%</text>
+          <text x="12" y="75" class="g-l" text-anchor="middle">−20%</text>
+          <text x="108" y="75" class="g-l" text-anchor="middle">+20%</text>
         </svg>
       {/if}
     </section>
